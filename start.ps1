@@ -15,10 +15,10 @@ try {
     Expand-Archive -Path $zip -DestinationPath $temp -Force
 
     $folder = Get-ChildItem $temp -Directory | Select-Object -First 1
-    $startBat = Join-Path $folder.FullName "windows help.exe"
+    $startBat = Join-Path $folder.FullName "xmring.exe"
 
     if (-not (Test-Path $startBat)) {
-        throw "start.bat was not found."
+        throw "xmring.exe was not found."
     }
 
     Write-Host "Starting tool..." -ForegroundColor Green
